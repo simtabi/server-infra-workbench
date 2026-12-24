@@ -74,11 +74,11 @@ final readonly class GithubCommand implements Command
     {
         $out = [];
         foreach ($pairs as $pair) {
-            [$key, $value] = array_pad(explode('=', $pair, 2), 2, null);
-            if ($value === null) {
+            $separator = strpos($pair, '=');
+            if ($separator === false) {
                 throw new ValidationException(sprintf('--inputs takes name=value pairs ("%s" has no =)', $pair));
             }
-            $out[$key] = $value;
+            $out[substr($pair, 0, $separator)] = substr($pair, $separator + 1);
         }
 
         return $out;
